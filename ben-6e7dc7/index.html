@@ -226,13 +226,13 @@ function hud(){
   if(state!=='run'){
     ctx.fillStyle='rgba(43,26,12,.55)';rr(W/2-130,H/2-62,260,72,14);ctx.fill();
     ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='700 20px "Inter Tight",system-ui,sans-serif';
-    ctx.fillText(state==='ready'?'Toque para correr!':'Ops! Bateu na '+nome(),W/2,H/2-32);
+    ctx.fillText(state==='ready'?'Toque para correr!':'Ops! Bateu '+nome(),W/2,H/2-32);
     ctx.font='500 14px "Inter Tight",system-ui,sans-serif';
     ctx.fillText(state==='ready'?'Toque (ou espaço) para pular':'Toque para tentar de novo',W/2,H/2-10);
   }
 }
 var lastHit='';
-function nome(){var o=obs.filter(function(o){return Math.abs(o.x-P.x)<70})[0];var n={candy:'bala',lolli:'pirulito',donut:'rosquinha',burger:'hambúrguer',pizza:'pizza',cake:'torta'};return o?n[o.k]:'comida'}
+function nome(){var o=obs.filter(function(o){return Math.abs(o.x-P.x)<70})[0];var n={candy:'na bala',lolli:'no pirulito',donut:'na rosquinha',burger:'no hambúrguer',pizza:'na pizza',cake:'na torta'};return o?n[o.k]:'na comida'}
 
 function frame(now){
   var dt=Math.min(.033,(now-(last||now))/1000);last=now;
