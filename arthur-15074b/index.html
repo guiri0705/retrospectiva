@@ -187,7 +187,7 @@ function goldinho(x,y){
   ctx.save();ctx.globalAlpha=.18;ctx.fillStyle='#000';var sh=Math.max(.4,1-(G-18-P.r-P.y)/160);ctx.beginPath();ctx.ellipse(x,G-1,22*sh,5*sh,0,0,7);ctx.fill();ctx.restore();
   var im=SPR[f];if(!im.complete||!im.naturalWidth)return;
   var h=84,w=h*im.naturalWidth/im.naturalHeight,bob=(state==='run'&&P.ground)?Math.abs(Math.sin(t*18))*-3:0;
-  ctx.drawImage(im,x-w*.5,y+40-h+bob,w,h);
+  ctx.drawImage(im,x-w*.5,y+48-h+bob,w,h);
 }
 
 function food(o){
