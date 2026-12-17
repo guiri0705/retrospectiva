@@ -175,49 +175,14 @@ function ground(){
   ctx.strokeStyle=INK;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,G);ctx.lineTo(W,G);ctx.stroke();
 }
 
+var SPR=[0,1,2,3].map(function(i){var im=new Image();im.src='../assets/goldinho'+i+'.webp';return im});
 function goldinho(x,y){
-  var run=state==='run'&&P.ground, s=run?Math.sin(t*22):0, air=!P.ground;
-  ctx.save();ctx.translate(x,y);
-  if(air)ctx.rotate(-.12);
-  // shadow
-  ctx.save();ctx.globalAlpha=.18;ctx.fillStyle='#000';var sh=Math.max(.4,1-(G-18-P.r-P.y)/160);ctx.beginPath();ctx.ellipse(0,G-y-1,18*sh,4*sh,0,0,7);ctx.fill();ctx.restore();
-  // legs
-  ctx.lineCap='round';
-  function leg(a,side){ctx.save();ctx.translate(side*7,P.r-4);ctx.rotate(a);
-    ctx.strokeStyle=INK;ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,14);ctx.stroke();
-    ctx.strokeStyle='#FFC83D';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,14);ctx.stroke();
-    ctx.fillStyle='#fff';rr(-5,12,15,8,4);ctx.fill();stroke(2.5);ctx.fillStyle='#E63946';ctx.fillRect(-4,17,13,3);ctx.restore()}
-  leg(air?-.6:s*.7,-1);leg(air?.3:-s*.7,1);
-  // arms
-  function arm(a,side){ctx.save();ctx.translate(side*(P.r-2),2);ctx.rotate(a*side);
-    ctx.strokeStyle=INK;ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(side*10,8);ctx.stroke();
-    ctx.strokeStyle='#FFC83D';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(side*10,8);ctx.stroke();
-    ctx.fillStyle='#FFC83D';ctx.beginPath();ctx.arc(side*12,10,5,0,7);ctx.fill();stroke(2.5);ctx.restore()}
-  arm(air?-1.2:-s*.6,-1);arm(air?-1.2:s*.6,1);
-  // ribbon
-  ctx.fillStyle='#E63946';ctx.beginPath();ctx.moveTo(-9,-P.r+2);ctx.lineTo(-15,-P.r-16);ctx.lineTo(-5,-P.r-18);ctx.lineTo(1,-P.r);ctx.closePath();ctx.fill();stroke(2.5);
-  ctx.fillStyle='#2F6BFF';ctx.beginPath();ctx.moveTo(9,-P.r+2);ctx.lineTo(15,-P.r-16);ctx.lineTo(5,-P.r-18);ctx.lineTo(-1,-P.r);ctx.closePath();ctx.fill();stroke(2.5);
-  ctx.fillStyle='#FFC83D';rr(-5,-P.r-4,10,7,2);ctx.fill();stroke(2);
-  // coin edge + face
-  ctx.fillStyle='#E0A21B';ctx.beginPath();ctx.arc(3,0,P.r,0,7);ctx.fill();stroke(3);
-  ctx.fillStyle='#FFC83D';ctx.beginPath();ctx.arc(0,0,P.r,0,7);ctx.fill();stroke(3);
-  ctx.strokeStyle='#E0A21B';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,P.r-5,0,7);ctx.stroke();
-  // laurel
-  ctx.fillStyle='#D9951A';for(var i=0;i<4;i++){var a1=2.1+i*.28,a2=1.04-i*.28;
-    ctx.beginPath();ctx.ellipse(Math.cos(a1)*(P.r-8),Math.sin(a1)*(P.r-8),3,1.6,a1+1.2,0,7);ctx.fill();
-    ctx.beginPath();ctx.ellipse(Math.cos(a2)*(P.r-8),Math.sin(a2)*(P.r-8),3,1.6,a2-1.2,0,7);ctx.fill()}
-  // shine
-  ctx.strokeStyle='rgba(255,255,255,.7)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,P.r-9,3.6,4.4);ctx.stroke();
-  // eyes
-  var over=state==='over';
-  [-6,7].forEach(function(ex){ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(ex,-5,4.5,6.5,0,0,7);ctx.fill();stroke(2);
-    if(over){ctx.strokeStyle=INK;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(ex-2.5,-8);ctx.lineTo(ex+2.5,-2);ctx.moveTo(ex+2.5,-8);ctx.lineTo(ex-2.5,-2);ctx.stroke()}
-    else{ctx.fillStyle=INK;ctx.beginPath();ctx.ellipse(ex+1.5,-4,2.2,3.6,0,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.fillRect(ex+1.6,-6.5,1.2,1.2)}});
-  ctx.fillStyle='rgba(255,120,120,.55)';ctx.beginPath();ctx.ellipse(-12,4,3.5,2.2,0,0,7);ctx.ellipse(13,4,3.5,2.2,0,0,7);ctx.fill();
-  if(over){ctx.fillStyle=INK;ctx.beginPath();ctx.ellipse(1,8,3,3.5,0,0,7);ctx.fill()}
-  else{ctx.fillStyle='#7A1F1F';ctx.beginPath();ctx.moveTo(-7,4);ctx.quadraticCurveTo(1,15,9,4);ctx.closePath();ctx.fill();stroke(2);
-    ctx.fillStyle='#fff';ctx.fillRect(-4,4.5,10,2.5)}
-  ctx.restore();
+  var f;
+  if(state==='over')f=3;else if(!P.ground)f=2;else if(state==='run')f=Math.floor(t*9)%2;else f=0;
+  ctx.save();ctx.globalAlpha=.18;ctx.fillStyle='#000';var sh=Math.max(.4,1-(G-18-P.r-P.y)/160);ctx.beginPath();ctx.ellipse(x,G-1,22*sh,5*sh,0,0,7);ctx.fill();ctx.restore();
+  var im=SPR[f];if(!im.complete||!im.naturalWidth)return;
+  var h=84,w=h*im.naturalWidth/im.naturalHeight,bob=(state==='run'&&P.ground)?Math.abs(Math.sin(t*18))*-3:0;
+  ctx.drawImage(im,x-w*.5,y+40-h+bob,w,h);
 }
 
 function food(o){
